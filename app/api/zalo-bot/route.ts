@@ -298,19 +298,19 @@ export async function POST(req: Request) {
     const isDieuChuyen = Boolean(tenCoVanCu && tenCoVanCu !== tenCoVanMoi);
 
     const tieuDe = isDieuChuyen
-      ? '🔄 <b>[BÌNH PHƯỚC FORD - ĐIỀU CHUYỂN XE DỊCH VỤ]</b>'
-      : '🚗 <b>[BÌNH PHƯỚC FORD - TIẾP NHẬN XE MỚI]</b>';
+      ? '🔄 <b>[ĐIỀU CHUYỂN XE DỊCH VỤ]</b>'
+      : '🚗 <b>[TIẾP NHẬN XE MỚI]</b>';
 
     const dongDieuChuyen = isDieuChuyen
       ? `\n🚨 <b>Lưu ý: Điều chuyển từ cố vấn ${tenCoVanCu}</b>`
       : '';
 
     const noiDungTinNhan = `${tieuDe}
-━━━━━━━━━━━━━━━━━━━━
-🔹 Biển số xe: <b>${bien_so}</b>
+━━━━━━━━━━━━━━
+🔹 Biển số: <b>${bien_so}</b>
 👤 Khách hàng: ${ten_khach_hang}
-📞 SĐT: ${so_dien_thoai || '---'}
-👨‍💼 Cố vấn tiếp nhận: <b>${tenCoVanMoi}</b>${dongDieuChuyen}
+📞 Số điện thoại: ${so_dien_thoai || '---'}
+👨‍💼 Cố vấn viên: <b>${tenCoVanMoi}</b>${dongDieuChuyen}
 🔧 Hạng mục: ${hang_muc_thuc_hien || '---'}
 ⏱ Trạng thái hẹn: ${trang_thai_hen || '24H'}
 📝 Ghi chú: ${ghi_chu || 'Không có'}
