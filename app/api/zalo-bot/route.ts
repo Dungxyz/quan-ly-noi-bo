@@ -308,12 +308,12 @@ export async function POST(req: Request) {
     const noiDungTinNhan = `${tieuDe}
 ━━━━━━━━━━━━━━
 🔹 Biển số: <b>${bien_so}</b>
-👤 Khách hàng: ${ten_khach_hang}
-📞 Số điện thoại: ${so_dien_thoai || '---'}
+👤 Khách hàng: <b>${ten_khach_hang}</b>
+📞 Số điện thoại: <b>${so_dien_thoai || '---'}</b>
 👨‍💼 Cố vấn viên: <b>${tenCoVanMoi}</b>${dongDieuChuyen}
-🔧 Hạng mục: ${hang_muc_thuc_hien || '---'}
-⏱ Trạng thái hẹn: ${trang_thai_hen || '24H'}
-📝 Ghi chú: ${ghi_chu || 'Không có'}
+🔧 Hạng mục: <b>${hang_muc_thuc_hien || '---'}</b>
+⏱ Trạng thái hẹn: <b>${trang_thai_hen || '24H'}</b>
+📝 Ghi chú: <b>${ghi_chu || 'Không có'}</b>
 ⏰ Thời gian: ${thoiGianStr}`;
 
     const cleanGroupId = String(botTiepNhan.groupId).trim();
