@@ -394,7 +394,7 @@ export default function FormNhanSu({
               }}
             >
               <div>
-                <label style={labelStyle}>ID Bot 1 (Chính - HCNS)</label>
+                <label style={labelStyle}>ID Bot 1 (Chính - HCNS/Đặt hoa)</label>
                 <input
                   type="text"
                   placeholder="Chat ID Bot 1..."
@@ -416,7 +416,7 @@ export default function FormNhanSu({
               </div>
 
               <div>
-                <label style={labelStyle}>ID Bot 3 (Chính - Đặt hoa)</label>
+                <label style={labelStyle}>ID Bot 3 (Dự phòng 0)</label>
                 <input
                   type="text"
                   placeholder="Chat ID Bot 3..."
