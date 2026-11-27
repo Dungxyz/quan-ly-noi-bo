@@ -76,7 +76,7 @@ export async function POST(req: Request) {
       }
 
       const noiDungMatKhau = `🔑 <b>[BÌNH PHƯỚC FORD - CẤP / ĐỔI MẬT KHẨU]</b>
-━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━
 👤 Tên đăng nhập: <b>${ma_nv}</b>
 🔐 Mật khẩu mới: <b>${mat_khau_moi}</b>
 🌐 Đường dẫn: https://noibo.binhphuocford.com.vn
@@ -128,7 +128,7 @@ export async function POST(req: Request) {
       }
 
       const noiDungTaiKhoan = `🔐 <b>[BÌNH PHƯỚC FORD - CẤP TÀI KHOẢN HỆ THỐNG]</b>
-━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━
 👤 Nhân sự: <b>${ho_ten}</b> (${ma_nv})
 📌 Loại tài khoản: <b>${loai_tai_khoan}</b>
 🆔 Tên đăng nhập (User): <b>${ten_dang_nhap}</b>
@@ -203,8 +203,8 @@ export async function POST(req: Request) {
           : '';
         const dongAnh = hinh_anh_url ? `\n🖼️ Hình ảnh: ${hinh_anh_url}` : '';
 
-        noiDungHoa = `💐 <b>[BÌNH PHƯỚC FORD - YÊU CẦU ĐẶT HOA GIAO XE]</b>
-━━━━━━━━━━━━━━━━━━━━
+        noiDungHoa = `💐 <b>[YÊU CẦU ĐẶT HOA GIAO XE]</b>
+━━━━━━━━━━
 🏢 Bộ phận: <b>${phong_kinh_doanh || 'Kinh Doanh'}</b>
 👨‍💼 TVBH: <b>${tu_van_ban_hang}</b>
 👤 Khách hàng: <b>${ten_khach_hang}</b>
@@ -219,7 +219,7 @@ export async function POST(req: Request) {
         }
       } else if (hanh_dong === 'DA_DUYET' || hanh_dong === 'DUYET_DON') {
         noiDungHoa = `✅ <b>[ĐÃ DUYỆT ĐƠN ĐẶT HOA GIAO XE]</b>
-━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━
 👤 Khách hàng: <b>${ten_khach_hang}</b> (HĐ: ${hop_dong_so})
 👨‍💼 TVBH: <b>${tu_van_ban_hang}</b>
 ⏰ Giao xe lúc: <b>${ngay_gio_giao_xe}</b>
@@ -231,7 +231,7 @@ export async function POST(req: Request) {
         }
       } else {
         noiDungHoa = `❌ <b>[TỪ CHỐI ĐƠN ĐẶT HOA]</b>
-━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━
 👤 Khách hàng: <b>${ten_khach_hang}</b> (HĐ: ${hop_dong_so})
 👨‍💼 TVBH: <b>${tu_van_ban_hang}</b>
 ✍️ Phó GĐKD: <b>${nguoi_duyet}</b>
@@ -306,7 +306,7 @@ export async function POST(req: Request) {
       : '';
 
     const noiDungTinNhan = `${tieuDe}
-━━━━━━━━━━━━━━
+━━━━━━━━━━━━━
 🔹 Biển số: <b>${bien_so}</b>
 👤 Khách hàng: <b>${ten_khach_hang}</b>
 📞 Số điện thoại: <b>${so_dien_thoai || '---'}</b>

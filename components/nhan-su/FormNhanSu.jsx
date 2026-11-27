@@ -373,7 +373,7 @@ export default function FormNhanSu({
             </select>
           </div>
 
-          {/* CỤM 6 ID CHAT ZALO BOT (3 BOT CHÍNH + 3 BOT DỰ PHÒNG) */}
+          {/* CỤM 6 ID CHAT ZALO BOT (2 BOT CHÍNH + 4 BOT DỰ PHÒNG) */}
           <div
             style={{
               gridColumn: '1 / -1',
@@ -383,7 +383,7 @@ export default function FormNhanSu({
             }}
           >
             <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#0369a1', marginBottom: '10px' }}>
-              🤖 DANH SÁCH ID CHAT ZALO BOT (3 BOT CHÍNH & 3 BOT DỰ PHÒNG)
+              🤖 DANH SÁCH ID CHAT ZALO BOT (2 BOT CHÍNH & 4 BOT DỰ PHÒNG)
             </div>
 
             <div
