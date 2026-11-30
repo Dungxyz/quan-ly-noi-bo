@@ -42,6 +42,7 @@ export default function TiepNhanXePage() {
   const canDelete = isAdmin || role.includes('TN_DELETE') || (typeof kiemTraQuyen === 'function' && kiemTraQuyen('TN_DELETE'));
 
   const [nhatKy, setNhatKy] = useState<any[]>([]);
+  const [tuKhoaNhatKy, setTuKhoaNhatKy] = useState('');
   const [danhSachCoVan, setDanhSachCoVan] = useState<any[]>([]);
   const [dsHangMuc, setDsHangMuc] = useState<any[]>([]);
   const [dsTrangThai, setDsTrangThai] = useState<any[]>([]);
@@ -79,7 +80,7 @@ export default function TiepNhanXePage() {
     ghi_chu: '',
   });
 
-  // 1. Tải danh mục cố vấn CVDV, hạng mục, trạng thái và nhật ký gần nhất
+  // 1. Tải danh mục cố vấn CVDV, hạng mục, trạng thái và toàn bộ nhật ký trong ngày
   async function loadInitData() {
     try {
       const { data: cvData } = await supabase
@@ -481,6 +482,17 @@ export default function TiepNhanXePage() {
     padding: isSmallMobile ? '10px 11px' : '8px 10px',
   };
 
+  // Lọc nhanh danh sách nhật ký theo từ khóa tìm kiếm
+  const nhatKyLoc = nhatKy.filter((row) => {
+    if (!tuKhoaNhatKy.trim()) return true;
+    const kw = tuKhoaNhatKy.toLowerCase().trim();
+    return (
+      (row.bien_so || '').toLowerCase().includes(kw) ||
+      (row.ten_khach_hang || '').toLowerCase().includes(kw) ||
+      (row.co_van_vien || row.ten_co_van || '').toLowerCase().includes(kw)
+    );
+  });
+
   return (
     <div
       style={{
@@ -720,33 +732,50 @@ export default function TiepNhanXePage() {
           minWidth: 0,
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', gap: '8px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', gap: '8px' }}>
           <h3 style={{ fontSize: '14px', fontWeight: 'bold', color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
             <span>🕒</span> NHẬT KÝ DỊCH VỤ
           </h3>
-          <span
-            style={{
-              fontSize: '11px',
-              color: '#0284c7',
-              backgroundColor: '#e0f2fe',
-              padding: '3px 9px',
-              borderRadius: '4px',
-              fontWeight: 'bold',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            Hôm nay: {nhatKy.length} xe
-          </span>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: isSmallMobile ? '1 1 100%' : '0 1 auto' }}>
+            <input
+              type="text"
+              placeholder="🔍 Tìm biển số, tên khách..."
+              value={tuKhoaNhatKy}
+              onChange={(e) => setTuKhoaNhatKy(e.target.value)}
+              style={{
+                padding: '5px 10px',
+                borderRadius: '5px',
+                border: '1px solid #cbd5e1',
+                fontSize: '12px',
+                width: isSmallMobile ? '100%' : '200px',
+                outline: 'none',
+              }}
+            />
+            <span
+              style={{
+                fontSize: '11px',
+                color: '#0284c7',
+                backgroundColor: '#e0f2fe',
+                padding: '4px 9px',
+                borderRadius: '4px',
+                fontWeight: 'bold',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Hôm nay: {nhatKy.length} xe
+            </span>
+          </div>
         </div>
 
-        {nhatKy.length === 0 ? (
+        {nhatKyLoc.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '30px', color: '#94a3b8', border: '1px solid #e2e8f0', borderRadius: '6px', fontSize: '13px' }}>
-            Chưa có nhật ký tiếp nhận xe nào.
+            {tuKhoaNhatKy.trim() ? 'Không tìm thấy xe phù hợp với từ khóa.' : 'Chưa có nhật ký tiếp nhận xe nào trong hôm nay.'}
           </div>
         ) : isSmallMobile ? (
-          /* GIAO DIỆN THẺ (CARD) DỌC TRÊN ĐIỆN THOẠI */
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {nhatKy.map((row, index) => {
+          /* GIAO DIỆN THẺ (CARD) DỌC TRÊN ĐIỆN THOẠI CÓ THANH CUỘN */
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '65vh', overflowY: 'auto', paddingRight: '2px' }}>
+            {nhatKyLoc.map((row, index) => {
               const daKhoa = kiemTraBiKhoa(row.thoi_gian);
               return (
                 <div
@@ -872,10 +901,10 @@ export default function TiepNhanXePage() {
             })}
           </div>
         ) : (
-          /* GIAO DIỆN BẢNG TRÊN MÁY TÍNH / TABLET */
-          <div style={{ overflowX: 'auto', border: '1px solid #e2e8f0', borderRadius: '6px' }}>
+          /* GIAO DIỆN BẢNG TRÊN MÁY TÍNH / TABLET CÓ THANH CUỘN & GHIM TIÊU ĐỀ */
+          <div style={{ overflowX: 'auto', overflowY: 'auto', maxHeight: '640px', border: '1px solid #e2e8f0', borderRadius: '6px' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
-              <thead>
+              <thead style={{ position: 'sticky', top: 0, zIndex: 1 }}>
                 <tr style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#475569', textAlign: 'left' }}>
                   <th style={{ padding: '10px' }}>NO.</th>
                   <th style={{ padding: '10px' }}>THỜI GIAN</th>
@@ -888,7 +917,7 @@ export default function TiepNhanXePage() {
                 </tr>
               </thead>
               <tbody>
-                {nhatKy.map((row, index) => {
+                {nhatKyLoc.map((row, index) => {
                   const daKhoa = kiemTraBiKhoa(row.thoi_gian);
 
                   return (
@@ -1127,7 +1156,6 @@ export default function TiepNhanXePage() {
           </div>
         </div>
       )}
-
     </div>
   );
 }
