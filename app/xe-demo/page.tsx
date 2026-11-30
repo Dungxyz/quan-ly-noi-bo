@@ -168,9 +168,23 @@ export default function TheoDoiXeDemoPage() {
     if (!canDelete) return;
     if (confirm(`Bạn có chắc chắn muốn xóa xe biển số ${xe.bien_so} khỏi danh mục theo dõi?`)) {
       try {
+        const query = supabase.from('xe_demo').delete();
+        const { error } = xe.ma_xe
+          ? await query.eq('ma_xe', xe.ma_xe)
+          : await query.eq('bien_so', xe.bien_so);
+
+        if (error) throw error;
+
+        // Cập nhật danh sách trên màn hình ngay lập tức
+        setDanhSach((prev) =>
+          prev.filter((item) =>
+            xe.ma_xe ? item.ma_xe !== xe.ma_xe : item.bien_so !== xe.bien_so
+          )
+        );
+
         baoTin(`Đã xóa xe ${xe.bien_so}!`);
       } catch (err: any) {
-        baoTin(err.message, 'error');
+        baoTin('Lỗi xóa xe: ' + (err?.message || 'Không thể xóa'), 'error');
       }
     }
   }
