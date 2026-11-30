@@ -130,11 +130,13 @@ export default function TiepNhanXePage() {
         ]);
       }
 
+      const homNay = getHomNayVN();
       const { data: tnData } = await supabase
         .from('dich_vu_tiep_nhan')
         .select('*')
-        .order('thoi_gian', { ascending: false })
-        .limit(25);
+        .gte('thoi_gian', `${homNay}T00:00:00+07:00`)
+        .lte('thoi_gian', `${homNay}T23:59:59+07:00`)
+        .order('thoi_gian', { ascending: false });
       if (tnData) setNhatKy(tnData);
     } catch (err: any) {
       console.error('Lỗi nạp dữ liệu ban đầu:', err);
@@ -733,7 +735,7 @@ export default function TiepNhanXePage() {
               whiteSpace: 'nowrap',
             }}
           >
-            25 xe gần nhất
+            Hôm nay: {nhatKy.length} xe
           </span>
         </div>
 
